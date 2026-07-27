@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Syukuran Khitanan - Muhafaza Selva Grandis</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f7f9f6;
+            color: #2c3e35;
+            overflow-x: hidden;
+        }
+        
+        .font-serif-heading {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-script {
+            font-family: 'Sacramento', cursive;
+        }
+
+        /* Gradient & Pattern Accents */
+        .bg-pattern {
+            background-color: #f7f9f6;
+            background-image: radial-gradient(#d1e2d3 0.75px, transparent 0.75px), radial-gradient(#d1e2d3 0.75px, #f7f9f6 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0,15px 15px;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-bg {
+            background: linear-gradient(135deg, #c5a059 0%, #dfc085 50%, #b38e46 100%);
+        }
+
+        .gold-border {
+            border-image: linear-gradient(to bottom right, #c5a059, #f3e5ab, #b38e46) 1;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Lock Scroll on Cover */
+        body.cover-active {
+            overflow: hidden;
+        }
+
+        /* Pulse Animation for Floating Music */
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: rotateSlow 12s linear infinite;
+        }
+    </style>
+</head>
+<body class="cover-active bg-pattern selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- COVER / SAMPUL HALAMAN UTAMA -->
+    <div id="coverOverlay" class="fixed inset-0 z-50 flex flex-col justify-between items-center bg-stone-900 text-stone-100 p-6 text-center transition-all duration-1000 ease-in-out">
+        <!-- Background Decorative Pattern -->
+        <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#c5a059_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <!-- Top Ornament -->
+        <div class="relative z-10 pt-8" data-aos="fade-down">
+            <span class="text-xs uppercase tracking-[0.3em] text-amber-400 font-medium">Undangan Syukuran Khitanan</span>
+            <div class="w-16 h-0.5 bg-amber-400 mx-auto mt-2"></div>
+        </div>
+
+        <!-- Center Content -->
+        <div class="relative z-10 my-auto max-w-sm w-full space-y-4">
+            <div class="w-20 h-20 mx-auto rounded-full border-2 border-amber-400/40 p-1 flex items-center justify-center">
+                <div class="w-full h-full rounded-full bg-emerald-900/60 border border-amber-400/60 flex items-center justify-center text-amber-300 text-2xl font-serif-heading">
+                    M
+                </div>
+            </div>
+            
+            <p class="text-stone-300 text-sm italic font-serif">Khitanan Putra Pertama Kami</p>
+            
+            <h1 class="text-3xl sm:text-4xl font-serif-heading font-bold tracking-wide text-amber-200 drop-shadow-md">
+                Muhafaza Selva Grandis
+            </h1>
+            
+            <div class="pt-4 pb-2">
+                <p class="text-xs text-stone-400 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                <div class="inline-block bg-stone-800/80 border border-amber-500/30 rounded-lg px-5 py-2 mt-1">
+                    <span id="guestName" class="text-amber-300 font-semibold text-lg">Tamu Undangan</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Action Button -->
+        <div class="relative z-10 pb-10 w-full max-w-xs">
+            <button onclick="openInvitation()" class="w-full py-3.5 px-6 rounded-full gold-bg text-stone-900 font-semibold shadow-lg hover:shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-envelope-open text-stone-900"></i>
+                <span>Buka Undangan</span>
+            </button>
+            <p class="text-[10px] text-stone-500 mt-3">*Sentuh untuk membuka dan memutar musik</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div id="mainContent" class="opacity-0 transition-opacity duration-1000 max-w-md mx-auto min-h-screen bg-white shadow-2xl relative pb-24 overflow-hidden border-x border-emerald-900/10">
+        
+        <!-- Floating Music Controller -->
+        <button id="musicBtn" onclick="toggleAudio()" class="fixed bottom-20 right-5 z-40 w-11 h-11 rounded-full gold-bg text-stone-900 shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
+            <i id="musicIcon" class="fa-solid fa-compact-disc text-xl animate-spin-slow"></i>
+        </button>
+
+        <!-- Navigation Bar (Bottom Mobile) -->
+        <nav class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-white/90 backdrop-blur-md border-t border-stone-200 px-6 py-2.5 flex justify-around items-center text-xs text-stone-600">
+            <a href="#home" class="flex flex-col items-center gap-1 hover:text-emerald-800 transition-colors">
+                <i class="fa-solid fa-house text-base"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="#acara" class="flex flex-col items-center gap-1 hover:text-emerald-800 transition-colors">
+                <i class="fa-solid fa-calendar-check text-base"></i>
+                <span>Acara</span>
+            </a>
+            <a href="#lokasi" class="flex flex-col items-center gap-1 hover:text-emerald-800 transition-colors">
+                <i class="fa-solid fa-location-dot text-base"></i>
+                <span>Lokasi</span>
+            </a>
+            <a href="#ucapan" class="flex flex-col items-center gap-1 hover:text-emerald-800 transition-colors">
+                <i class="fa-solid fa-comments text-base"></i>
+                <span>Ucapan</span>
+            </a>
+        </nav>
+
+        <!-- SECTION 1: HERO / BANNER -->
+        <section id="home" class="relative min-h-[90vh] flex flex-col justify-between items-center text-center p-6 bg-gradient-to-b from-stone-900 via-emerald-950 to-stone-900 text-stone-100">
+            <!-- Decorative Islamic Arch Pattern -->
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#f1c40f_1px,transparent_1px)] [background-size:20px_20px]"></div>
+            
+            <div class="relative z-10 pt-8" data-aos="fade-down">
+                <p class="text-xs uppercase tracking-[0.25em] text-amber-400 font-medium">Syukuran Khitanan</p>
+                <div class="w-12 h-0.5 bg-amber-400 mx-auto mt-2 mb-4"></div>
+                <p class="text-stone-300 text-xs font-serif italic">"Bismillahirrohmanirrohim"</p>
+            </div>
+
+            <!-- Child Photo & Name -->
+            <div class="relative z-10 my-auto py-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="relative w-44 h-44 mx-auto mb-6">
+                    <!-- Rotating Frame Ring -->
+                    <div class="absolute inset-0 rounded-full border-2 border-dashed border-amber-400/60 animate-spin-slow"></div>
+                    <!-- Photo Placeholder / Illustration Avatar -->
+                    <div class="w-40 h-40 mx-auto my-2 rounded-full overflow-hidden border-4 border-amber-300/80 shadow-2xl bg-emerald-900 flex items-center justify-center">
+                        <i class="fa-solid fa-user-graduate text-6xl text-amber-200/80"></i>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-serif-heading font-bold text-amber-200 tracking-wide mb-2">
+                    Muhafaza Selva Grandis
+                </h2>
+                <p class="text-xs text-stone-300 tracking-wide font-medium">Putra Pertama Dari Bapak & Ibu:</p>
+                <p class="text-sm font-semibold text-amber-300 mt-1">
+                    Ahdan Syahru Ramdani <br>&<br> Sela Siti Nursela
+                </p>
+            </div>
+
+            <!-- Date Highlight -->
+            <div class="relative z-10 pb-6 w-full" data-aos="fade-up" data-aos-delay="400">
+                <div class="glass-card bg-white/10 text-stone-100 rounded-2xl p-4 border border-amber-400/30 backdrop-blur-md max-w-xs mx-auto">
+                    <p class="text-xs text-amber-300 uppercase tracking-widest font-semibold mb-1">Pelaksanaan</p>
+                    <p class="text-lg font-bold text-white">Minggu, 09 Agustus 2026</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: MUKADIMAH / DOA -->
+        <section class="py-12 px-6 text-center bg-stone-50 border-b border-stone-200">
+            <div data-aos="fade-up" class="space-y-4">
+                <div class="text-emerald-900 text-2xl font-serif font-bold">
+                    Assalamu’alaikum Wr. Wb.
+                </div>
+                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-light">
+                    Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan syukuran khitanan putra kami. Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+                </p>
+
+                <!-- Doa Khitan Box -->
+                <div class="mt-6 p-5 rounded-xl bg-emerald-900/5 border border-emerald-800/10 text-emerald-950 space-y-2">
+                    <i class="fa-solid fa-quote-left text-amber-600/40 text-2xl mb-1"></i>
+                    <p class="text-xs italic text-stone-700">
+                        "Ya Allah, jadikanlah putra kami anak yang soleh, taat kepada-Mu dan Rasul-Mu, berbakti kepada kedua orang tua, serta berguna bagi agama, bangsa, dan negara."
+                    </p>
+                    <p class="text-[11px] font-semibold text-emerald-800 pt-1">Aamiin Ya Rabbal 'Alamin</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: COUNTDOWN TIMER -->
+        <section class="py-10 px-6 bg-emerald-900 text-white text-center relative overflow-hidden">
+            <div class="relative z-10">
+                <h3 class="text-sm uppercase tracking-widest text-amber-300 font-semibold mb-4" data-aos="fade-down">
+                    Menghitung Hari
+                </h3>
+
+                <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto" data-aos="zoom-in">
+                    <div class="bg-emerald-950/80 border border-amber-400/30 rounded-lg p-2">
+                        <span id="cdDays" class="block text-2xl font-bold text-amber-200">00</span>
+                        <span class="text-[10px] text-stone-300 uppercase">Hari</span>
+                    </div>
+                    <div class="bg-emerald-950/80 border border-amber-400/30 rounded-lg p-2">
+                        <span id="cdHours" class="block text-2xl font-bold text-amber-200">00</span>
+                        <span class="text-[10px] text-stone-300 uppercase">Jam</span>
+                    </div>
+                    <div class="bg-emerald-950/80 border border-amber-400/30 rounded-lg p-2">
+                        <span id="cdMins" class="block text-2xl font-bold text-amber-200">00</span>
+                        <span class="text-[10px] text-stone-300 uppercase">Menit</span>
+                    </div>
+                    <div class="bg-emerald-950/80 border border-amber-400/30 rounded-lg p-2">
+                        <span id="cdSecs" class="block text-2xl font-bold text-amber-200">00</span>
+                        <span class="text-[10px] text-stone-300 uppercase">Detik</span>
+                    </div>
+                </div>
+
+                <div class="mt-6" data-aos="fade-up">
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Syukuran+Khitanan+Muhafaza+Selva+Grandis&dates=20260809T020000Z/20260809T080000Z&details=Syukuran+Khitanan+Anak+Pertama+dari+Ahdan+Syahru+Ramdani+%26+Sela+Siti+Nursela&location=Ambar+Bumi+Mutiara+Regency+Blok+Z6+No19" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-400 text-emerald-950 font-semibold text-xs hover:bg-amber-300 transition-all shadow-md">
+                        <i class="fa-regular fa-calendar-plus"></i>
+                        <span>Simpan Ke Kalender</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DETAIL ACARA & LOKASI -->
+        <section id="acara" class="py-12 px-6 bg-white text-center">
+            <div data-aos="fade-up" class="mb-8">
+                <span class="text-xs uppercase tracking-widest text-emerald-700 font-semibold">Rangkaian Acara</span>
+                <h3 class="text-2xl font-serif-heading font-bold text-stone-800 mt-1">Waktu & Tempat</h3>
+                <div class="w-10 h-0.5 bg-amber-500 mx-auto mt-2"></div>
+            </div>
+
+            <!-- Event Card -->
+            <div data-aos="fade-up" class="glass-card rounded-2xl p-6 border border-emerald-900/10 shadow-lg text-stone-700 space-y-4">
+                <div class="w-12 h-12 rounded-full gold-bg text-stone-900 mx-auto flex items-center justify-center text-xl shadow-md">
+                    <i class="fa-solid fa-hands-praying"></i>
+                </div>
+
+                <h4 class="text-xl font-serif-heading font-bold text-emerald-900">Syukuran Khitanan</h4>
+                
+                <div class="space-y-2 py-2 border-y border-stone-200">
+                    <div class="flex items-center justify-center gap-2 text-sm font-semibold text-stone-800">
+                        <i class="fa-regular fa-calendar text-amber-600"></i>
+                        <span>Minggu, 09 Agustus 2026</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-sm text-stone-600">
+                        <i class="fa-regular fa-clock text-amber-600"></i>
+                        <span>Pukul 09.00 WIB s/d Selesai</span>
+                    </div>
+                </div>
+
+                <div id="lokasi" class="pt-2">
+                    <p class="text-xs text-stone-500 uppercase tracking-wider font-semibold mb-1">Lokasi Kediaman:</p>
+                    <p class="text-sm font-bold text-stone-800 leading-snug">
+                        Ambar Bumi Mutiara Regency <br>Blok Z6 No. 19
+                    </p>
+                    
+                    <div class="mt-5 space-y-2">
+                        <a href="https://maps.google.com/?q=Ambar+Bumi+Mutiara+Regency+Blok+Z6+No19" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-medium text-xs flex items-center justify-center gap-2 shadow-md transition-all">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>Buka Petunjuk Google Maps</span>
+                        </a>
+
+                        <button onclick="copyAddress('Ambar Bumi Mutiara Regency Blok Z6 No 19')" class="w-full py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium text-xs flex items-center justify-center gap-2 border border-stone-300 transition-all">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Salin Alamat Lengkap</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: AMPLOP DIGITAL / TANDA KASIH -->
+        <section class="py-12 px-6 bg-stone-50 text-center border-t border-stone-200">
+            <div data-aos="fade-up" class="mb-6">
+                <span class="text-xs uppercase tracking-widest text-emerald-700 font-semibold">Tanda Kasih</span>
+                <h3 class="text-2xl font-serif-heading font-bold text-stone-800 mt-1">Amplop Digital</h3>
+                <p class="text-xs text-stone-500 mt-2 max-w-xs mx-auto">
+                    Doa restu Anda merupakan hadiah terindah bagi kami. Namun apabila Anda ingin memberikan tanda kasih untuk ananda, dapat menyalurkannya melalui:
+                </p>
+            </div>
+
+            <!-- Bank / E-Wallet Card Dropdown Toggle -->
+            <div data-aos="fade-up" class="space-y-3 max-w-xs mx-auto">
+                <div class="p-4 rounded-xl bg-white border border-stone-200 shadow-sm text-left">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-emerald-900 text-sm">BANK BCA</span>
+                        <i class="fa-solid fa-building-columns text-amber-600"></i>
+                    </div>
+                    <p class="text-xs text-stone-500">No. Rekening:</p>
+                    <div class="flex justify-between items-center mt-1">
+                        <span id="rekBca" class="font-mono font-bold text-stone-800 text-base">1234 5678 90</span>
+                        <button onclick="copyText('1234567890', 'Nomor Rekening BCA')" class="px-2.5 py-1 text-[11px] rounded bg-emerald-100 text-emerald-800 font-medium hover:bg-emerald-200">
+                            Salin
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-stone-500 mt-2">a.n. Ahdan Syahru Ramdani</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white border border-stone-200 shadow-sm text-left">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-emerald-900 text-sm">E-WALLET / DANA</span>
+                        <i class="fa-solid fa-wallet text-amber-600"></i>
+                    </div>
+                    <p class="text-xs text-stone-500">No. HP/E-Wallet:</p>
+                    <div class="flex justify-between items-center mt-1">
+                        <span id="rekDana" class="font-mono font-bold text-stone-800 text-base">0812 3456 7890</span>
+                        <button onclick="copyText('081234567890', 'Nomor DANA')" class="px-2.5 py-1 text-[11px] rounded bg-emerald-100 text-emerald-800 font-medium hover:bg-emerald-200">
+                            Salin
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-stone-500 mt-2">a.n. Sela Siti Nursela</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: UCAPAN & RSVP -->
+        <section id="ucapan" class="py-12 px-6 bg-white text-center">
+            <div data-aos="fade-up" class="mb-6">
+                <span class="text-xs uppercase tracking-widest text-emerald-700 font-semibold">Buku Tamu</span>
+                <h3 class="text-2xl font-serif-heading font-bold text-stone-800 mt-1">Doa & Ucapan</h3>
+                <div class="w-10 h-0.5 bg-amber-500 mx-auto mt-2"></div>
+            </div>
+
+            <!-- Form -->
+            <form id="rsvpForm" onsubmit="handleRSVP(event)" data-aos="fade-up" class="glass-card rounded-2xl p-5 border border-stone-200 text-left space-y-4 shadow-md">
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Anda *</label>
+                    <input type="text" id="inputName" required placeholder="Masukkan nama Anda" class="w-full px-3 py-2 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Konfirmasi Kehadiran *</label>
+                    <select id="inputAttendance" required class="w-full px-3 py-2 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                        <option value="Hadir">InsyaAllah Hadir</option>
+                        <option value="Tidak Hadir">Maaf, Tidak Dapat Hadir</option>
+                        <option value="Ragu-ragu">Masih Ragu-ragu</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Pesan & Doa Restu *</label>
+                    <textarea id="inputMessage" rows="3" required placeholder="Tuliskan ucapan atau doa untuk Muhafaza..." class="w-full px-3 py-2 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-700"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl gold-bg text-stone-900 font-bold text-xs shadow-md hover:scale-[1.02] active:scale-95 transition-all">
+                    Kirim Ucapan & Konfirmasi
+                </button>
+            </form>
+
+            <!-- List of Wishes -->
+            <div class="mt-8 text-left space-y-3 max-h-80 overflow-y-auto pr-1" id="wishesContainer">
+                <!-- Wishes populated dynamically -->
+            </div>
+        </section>
+
+        <!-- SECTION 7: PENUTUP -->
+        <section class="py-10 px-6 bg-gradient-to-b from-stone-900 to-emerald-950 text-stone-200 text-center space-y-4">
+            <p class="text-xs text-stone-400">Terima Kasih atas perhatian & doa restu Bapak/Ibu/Saudara/i</p>
+            
+            <div class="pt-2">
+                <p class="text-xs italic text-stone-400">Kami yang berbahagia,</p>
+                <h4 class="text-lg font-serif-heading font-bold text-amber-300 mt-1">
+                    Keluarga Ahdan Syahru Ramdani <br>& Sela Siti Nursela
+                </h4>
+            </div>
+
+            <div class="pt-6 border-t border-stone-800 text-[10px] text-stone-500">
+                Undangan Digital Syukuran Khitanan • Created with ♥
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Toast Notification Box -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-amber-300 px-5 py-2.5 rounded-full shadow-2xl text-xs font-medium border border-amber-500/40 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMsg">Pesan berhasil ditambahkan!</span>
+    </div>
+
+    <!-- Background Audio Element (Synth-generated Ambient Audio Fallback) -->
+    <audio id="bgAudio" loop>
+        <!-- Free license Islamic Ambient Audio stream placeholder or instrumental -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- AOS JS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        /* Initialize AOS animation */
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50
+        });
+
+        /* Read URL parameters for Guest Name e.g. ?to=Bapak+Ahmad */
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const guest = urlParams.get('to') || urlParams.get('n') || 'Bapak/Ibu/Saudara/i';
+            document.getElementById('guestName').innerText = guest;
+
+            loadWishes();
+            startCountdown();
+        });
+
+        /* Open Cover Function */
+        let isPlaying = false;
+        const bgAudio = document.getElementById('bgAudio');
+
+        function openInvitation() {
+            const cover = document.getElementById('coverOverlay');
+            const mainContent = document.getElementById('mainContent');
+            
+            // Remove cover lock
+            document.body.classList.remove('cover-active');
+            
+            // Animate cover slide out
+            cover.classList.add('-translate-y-full', 'opacity-0');
+            setTimeout(() => {
+                cover.style.display = 'none';
+            }, 1000);
+
+            // Show main content
+            mainContent.classList.remove('opacity-0');
+            
+            // Play Audio
+            playAudio();
+        }
+
+        /* Audio Controls */
+        function playAudio() {
+            bgAudio.play().then(() => {
+                isPlaying = true;
+                updateAudioIcon();
+            }).catch(() => {
+                isPlaying = false;
+                updateAudioIcon();
+            });
+        }
+
+        function toggleAudio() {
+            if (isPlaying) {
+                bgAudio.pause();
+                isPlaying = false;
+            } else {
+                bgAudio.play();
+                isPlaying = true;
+            }
+            updateAudioIcon();
+        }
+
+        function updateAudioIcon() {
+            const icon = document.getElementById('musicIcon');
+            if (isPlaying) {
+                icon.className = 'fa-solid fa-compact-disc text-xl animate-spin-slow';
+            } else {
+                icon.className = 'fa-solid fa-circle-pause text-xl';
+            }
+        }
+
+        /* Countdown Timer target: 09 August 2026 09:00 WIB */
+        function startCountdown() {
+            const targetDate = new Date('August 9, 2026 09:00:00').getTime();
+
+            function updateTimer() {
+                const now = new Date().getTime();
+                const difference = targetDate - now;
+
+                if (difference > 0) {
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                    document.getElementById('cdDays').innerText = String(days).padStart(2, '0');
+                    document.getElementById('cdHours').innerText = String(hours).padStart(2, '0');
+                    document.getElementById('cdMins').innerText = String(minutes).padStart(2, '0');
+                    document.getElementById('cdSecs').innerText = String(seconds).padStart(2, '0');
+                } else {
+                    document.getElementById('cdDays').innerText = '00';
+                    document.getElementById('cdHours').innerText = '00';
+                    document.getElementById('cdMins').innerText = '00';
+                    document.getElementById('cdSecs').innerText = '00';
+                }
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        /* Copy Text / Clipboard Function */
+        function copyText(text, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(`${label} berhasil disalin!`);
+        }
+
+        function copyAddress(address) {
+            copyText(address, 'Alamat');
+        }
+
+        /* Toast Alert System */
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.innerText = message;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        /* Default initial wishes storage */
+        const defaultWishes = [
+            {
+                name: "Keluarga Besar Bpk. Hendra",
+                status: "Hadir",
+                message: "Selamat atas khitanan ananda Muhafaza Selva Grandis. Semoga menjadi anak yang soleh, pintar, dan berbakti bagi kedua orang tua."
+            },
+            {
+                name: "Rina & Suami",
+                status: "Hadir",
+                message: "Barakallah ananda Muhafaza! Semoga cepat pulih dan tumbuh menjadi anak yang membanggakan agama dan keluarga."
+            }
+        ];
+
+        function loadWishes() {
+            const storedWishes = JSON.parse(localStorage.getItem('khitan_wishes')) || defaultWishes;
+            const container = document.getElementById('wishesContainer');
+            container.innerHTML = '';
+
+            storedWishes.forEach(item => {
+                const badgeColor = item.status === 'Hadir' ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-stone-700';
+                
+                const card = `
+                    <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-stone-800">${escapeHtml(item.name)}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${badgeColor}">${escapeHtml(item.status)}</span>
+                        </div>
+                        <p class="text-stone-600 italic">"${escapeHtml(item.message)}"</p>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        function handleRSVP(event) {
+            event.preventDefault();
+            const name = document.getElementById('inputName').value.trim();
+            const status = document.getElementById('inputAttendance').value;
+            const message = document.getElementById('inputMessage').value.trim();
+
+            if (!name || !message) return;
+
+            const newWish = { name, status, message };
+            const storedWishes = JSON.parse(localStorage.getItem('khitan_wishes')) || defaultWishes;
+            
+            storedWishes.unshift(newWish);
+            localStorage.setItem('khitan_wishes', JSON.stringify(storedWishes));
+
+            document.getElementById('rsvpForm').reset();
+            loadWishes();
+            showToast('Ucapan & konfirmasi Anda berhasil terkirim!');
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+    </script>
+</body>
+</html>
